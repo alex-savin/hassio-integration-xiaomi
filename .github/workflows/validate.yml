@@ -2,7 +2,13 @@ name: Validate
 
 on:
   push:
+    paths-ignore:
+      - ".github/**"
+      - "**/*.md"
   pull_request:
+    paths-ignore:
+      - ".github/**"
+      - "**/*.md"
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
