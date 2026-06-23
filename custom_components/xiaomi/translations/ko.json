@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Xiaomi Home Websocket",
+        "description": "Xiaomi Home 웹소켓 애드온에 연결하고 Mi 계정 자격 증명을 입력하세요.",
+        "data": {
+          "ws_url": "웹소켓 URL",
+          "username": "Mi 계정 (이메일, 전화번호 또는 ID)",
+          "password": "Mi 계정 비밀번호",
+          "region": "지역",
+          "device_id": "기기 ID"
+        }
+      },
+      "verify": {
+        "title": "2단계 인증",
+        "description": "등록된 이메일 또는 전화번호로 전송된 인증 코드를 입력하세요.",
+        "data": {
+          "code": "인증 코드"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "이미 구성되어 있습니다. 하나의 구성만 가능합니다."
+    },
+    "error": {
+      "cannot_connect": "Xiaomi Home 애드온에 연결하지 못했습니다."
+    }
+  }
+}

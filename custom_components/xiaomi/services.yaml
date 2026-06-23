@@ -1,0 +1,83 @@
+clean_rooms:
+  name: Clean Rooms
+  description: Start cleaning specific rooms (by segment id) on a vacuum.
+  fields:
+    did:
+      name: Device ID
+      description: The Xiaomi device id (DID) of the vacuum.
+      required: true
+      selector:
+        text:
+    segments:
+      name: Segments
+      description: List of room segment ids to clean, e.g. [16, 17].
+      required: true
+      selector:
+        object:
+    repeat:
+      name: Repeat
+      description: Number of cleaning passes (1-3).
+      selector:
+        number:
+          min: 1
+          max: 3
+          step: 1
+          mode: box
+
+set_fan_speed:
+  name: Set Fan Speed
+  description: Set the vacuum fan power to a raw miio level.
+  fields:
+    did:
+      name: Device ID
+      description: The Xiaomi device id (DID) of the vacuum.
+      required: true
+      selector:
+        text:
+    level:
+      name: Level
+      description: The fan power level (e.g. 101-105 on Roborock).
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 110
+          step: 1
+          mode: box
+
+send_command:
+  name: Send Command
+  description: Send a raw miio/MIoT RPC method to a device (advanced).
+  fields:
+    did:
+      name: Device ID
+      description: The Xiaomi device id (DID) of the device.
+      required: true
+      selector:
+        text:
+    method:
+      name: Method
+      description: The RPC method name, e.g. app_start or set_custom_mode.
+      required: true
+      selector:
+        text:
+    params:
+      name: Params
+      description: The method parameters (a list or object).
+      selector:
+        object:
+
+refresh_map:
+  name: Refresh Map
+  description: Download and re-render the latest vacuum map now.
+  fields:
+    did:
+      name: Device ID
+      description: The Xiaomi device id (DID) of the vacuum.
+      required: true
+      selector:
+        text:
+
+refresh_devices:
+  name: Refresh Devices
+  description: Force the add-on to re-fetch the vacuum list from the Xiaomi cloud.

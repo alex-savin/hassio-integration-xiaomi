@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Xiaomi Home Websocket",
+        "description": "Maak verbinding met de Xiaomi Home websocket-add-on en geef je Mi-accountgegevens op.",
+        "data": {
+          "ws_url": "Websocket-URL",
+          "username": "Mi-account (e-mail, telefoon of ID)",
+          "password": "Mi-accountwachtwoord",
+          "region": "Regio",
+          "device_id": "Apparaat-ID"
+        }
+      },
+      "verify": {
+        "title": "Tweestapsverificatie",
+        "description": "Voer de verificatiecode in die naar je geregistreerde e-mailadres of telefoon is verzonden.",
+        "data": {
+          "code": "Verificatiecode"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Al geconfigureerd. Er is slechts één configuratie mogelijk."
+    },
+    "error": {
+      "cannot_connect": "Kan geen verbinding maken met de Xiaomi Home-add-on."
+    }
+  }
+}

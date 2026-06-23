@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Xiaomi Home Websocket",
+        "description": "Conéctate al complemento de websocket de Xiaomi Home y proporciona las credenciales de tu cuenta Mi.",
+        "data": {
+          "ws_url": "URL del Websocket",
+          "username": "Cuenta Mi (correo electrónico, teléfono o ID)",
+          "password": "Contraseña de la cuenta Mi",
+          "region": "Región",
+          "device_id": "ID del dispositivo"
+        }
+      },
+      "verify": {
+        "title": "Verificación en dos pasos",
+        "description": "Introduce el código de verificación enviado a tu correo electrónico o teléfono registrado.",
+        "data": {
+          "code": "Código de verificación"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Ya está configurado. Solo es posible una única configuración."
+    },
+    "error": {
+      "cannot_connect": "No se pudo conectar con el complemento de Xiaomi Home."
+    }
+  }
+}

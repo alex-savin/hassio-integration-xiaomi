@@ -1,0 +1,17 @@
+# Helper for the "Clean the Selected Room" script (examples/scripts.yaml).
+#
+# Add this to configuration.yaml, OR create it in the UI:
+#   Settings -> Devices & Services -> Helpers -> + Create Helper -> Dropdown
+#   Name: "Vacuum Target Room", options: your room names.
+#
+# Keep the option names identical to the keys in the script's `room_map`.
+
+input_select:
+  vacuum_target_room:
+    name: Vacuum Target Room
+    icon: mdi:floor-plan
+    options:
+      - Kitchen
+      - Living Room
+      - Bedroom
+      - Bathroom

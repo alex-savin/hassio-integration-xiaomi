@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Xiaomi Home Websocket",
+        "description": "Koble til Xiaomi Home websocket-tillegget og oppgi innloggingsinformasjonen for Mi-kontoen din.",
+        "data": {
+          "ws_url": "Websocket-URL",
+          "username": "Mi-konto (e-post, telefon eller ID)",
+          "password": "Passord for Mi-konto",
+          "region": "Region",
+          "device_id": "Enhets-ID"
+        }
+      },
+      "verify": {
+        "title": "Tofaktorverifisering",
+        "description": "Skriv inn verifiseringskoden som ble sendt til din registrerte e-post eller telefon.",
+        "data": {
+          "code": "Verifiseringskode"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Allerede konfigurert. Bare én konfigurasjon er mulig."
+    },
+    "error": {
+      "cannot_connect": "Kunne ikke koble til Xiaomi Home-tillegget."
+    }
+  }
+}

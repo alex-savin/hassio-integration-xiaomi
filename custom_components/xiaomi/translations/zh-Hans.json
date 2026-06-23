@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Xiaomi Home Websocket",
+        "description": "连接到米家 Websocket 加载项，并提供你的小米账号凭据。",
+        "data": {
+          "ws_url": "Websocket 地址",
+          "username": "小米账号（邮箱、手机号或 ID）",
+          "password": "小米账号密码",
+          "region": "地区",
+          "device_id": "设备 ID"
+        }
+      },
+      "verify": {
+        "title": "两步验证",
+        "description": "请输入发送到你已绑定邮箱或手机的验证码。",
+        "data": {
+          "code": "验证码"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "已配置。只能进行一次配置。"
+    },
+    "error": {
+      "cannot_connect": "无法连接到米家加载项。"
+    }
+  }
+}

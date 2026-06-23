@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Xiaomi Home Websocket",
+        "description": "Подключитесь к дополнению Xiaomi Home websocket и укажите данные вашей учётной записи Mi.",
+        "data": {
+          "ws_url": "URL Websocket",
+          "username": "Учётная запись Mi (эл. почта, телефон или ID)",
+          "password": "Пароль учётной записи Mi",
+          "region": "Регион",
+          "device_id": "ID устройства"
+        }
+      },
+      "verify": {
+        "title": "Двухфакторная проверка",
+        "description": "Введите код подтверждения, отправленный на привязанную электронную почту или телефон.",
+        "data": {
+          "code": "Код подтверждения"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Уже настроено. Возможна только одна конфигурация."
+    },
+    "error": {
+      "cannot_connect": "Не удалось подключиться к дополнению Xiaomi Home."
+    }
+  }
+}

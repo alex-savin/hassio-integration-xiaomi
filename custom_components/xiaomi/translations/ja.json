@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Xiaomi Home Websocket",
+        "description": "Xiaomi Home の Websocket アドオンに接続し、Mi アカウントの認証情報を入力してください。",
+        "data": {
+          "ws_url": "Websocket URL",
+          "username": "Mi アカウント（メールアドレス、電話番号、または ID）",
+          "password": "Mi アカウントのパスワード",
+          "region": "地域",
+          "device_id": "デバイス ID"
+        }
+      },
+      "verify": {
+        "title": "二段階認証",
+        "description": "登録済みのメールアドレスまたは電話番号に送信された確認コードを入力してください。",
+        "data": {
+          "code": "確認コード"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "すでに設定されています。設定できるのは 1 つのみです。"
+    },
+    "error": {
+      "cannot_connect": "Xiaomi Home アドオンへの接続に失敗しました。"
+    }
+  }
+}

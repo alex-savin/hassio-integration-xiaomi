@@ -1,0 +1,119 @@
+# =============================================================================
+# Example Home Assistant scripts for voice-controlled room cleaning with the
+# Xiaomi Home integration + Google Home / Gemini.
+#
+# Drop these into your scripts.yaml (or Settings -> Automations & Scenes ->
+# Scripts -> ⋮ -> Edit in YAML). Then expose the scripts to Google Assistant so
+# you can say e.g. "Hey Google, clean the kitchen". See README.md in this folder
+# for how to find your room segment ids and how to expose scripts to Google.
+#
+# Replace before use:
+#   - vacuum.living_room   -> your vacuum's entity id
+#   - the `segments:` ids   -> your room segment ids (README.md shows how to find them)
+#
+# The `did` is read from the vacuum entity automatically, so you don't have to
+# hardcode it:  {{ state_attr('vacuum.living_room', 'did') }}
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# One script per room — best for pure voice control.
+# Say: "Hey Google, turn on Clean the Kitchen"  (or just "clean the kitchen"
+# once you add the matching alias in the Google exposure settings).
+# -----------------------------------------------------------------------------
+
+clean_kitchen:
+  alias: Clean the Kitchen
+  icon: mdi:robot-vacuum
+  sequence:
+    - action: xiaomi.clean_rooms
+      data:
+        did: "{{ state_attr('vacuum.living_room', 'did') }}"
+        segments: [16]
+
+clean_living_room:
+  alias: Clean the Living Room
+  icon: mdi:robot-vacuum
+  sequence:
+    - action: xiaomi.clean_rooms
+      data:
+        did: "{{ state_attr('vacuum.living_room', 'did') }}"
+        segments: [17]
+
+clean_bedroom:
+  alias: Clean the Bedroom
+  icon: mdi:robot-vacuum
+  sequence:
+    - action: xiaomi.clean_rooms
+      data:
+        did: "{{ state_attr('vacuum.living_room', 'did') }}"
+        segments: [18]
+
+clean_bathroom:
+  alias: Clean the Bathroom
+  icon: mdi:robot-vacuum
+  sequence:
+    - action: xiaomi.clean_rooms
+      data:
+        did: "{{ state_attr('vacuum.living_room', 'did') }}"
+        segments: [19]
+
+
+# -----------------------------------------------------------------------------
+# Multiple rooms in one go (with an optional second pass).
+# Say: "Hey Google, turn on Clean Downstairs"
+# -----------------------------------------------------------------------------
+
+clean_downstairs:
+  alias: Clean Downstairs
+  icon: mdi:robot-vacuum
+  sequence:
+    - action: xiaomi.clean_rooms
+      data:
+        did: "{{ state_attr('vacuum.living_room', 'did') }}"
+        segments: [16, 17]
+        repeat: 1
+
+
+# -----------------------------------------------------------------------------
+# Whole-house clean (uses the standard vacuum.start, not room cleaning).
+# Say: "Hey Google, start the vacuum"  (vacuums exposed to Google support this
+# natively) — or expose this script for a custom phrase.
+# -----------------------------------------------------------------------------
+
+clean_whole_house:
+  alias: Clean the Whole House
+  icon: mdi:robot-vacuum
+  sequence:
+    - action: vacuum.start
+      target:
+        entity_id: vacuum.living_room
+
+
+# -----------------------------------------------------------------------------
+# "Selected room" pattern — matches the phrase "clean the selected room".
+# Pick a room (on a dashboard, or by voice "set Vacuum Target Room to Bedroom"
+# if you expose the dropdown), then say "Hey Google, turn on Clean the Selected
+# Room". One script handles every room via a name -> segment-ids map.
+#
+# Requires the input_select helper in helpers.yaml (see that file).
+# -----------------------------------------------------------------------------
+
+clean_selected_room:
+  alias: Clean the Selected Room
+  icon: mdi:robot-vacuum
+  variables:
+    # Map each dropdown option to its room segment id(s).
+    room_map:
+      Kitchen: [16]
+      Living Room: [17]
+      Bedroom: [18]
+      Bathroom: [19]
+    target: "{{ room_map[states('input_select.vacuum_target_room')] | default([]) }}"
+  sequence:
+    - condition: template
+      value_template: "{{ target | count > 0 }}"
+    - action: xiaomi.clean_rooms
+      data:
+        did: "{{ state_attr('vacuum.living_room', 'did') }}"
+        segments: "{{ target }}"

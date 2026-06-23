@@ -1,0 +1,16 @@
+{
+  "domain": "xiaomi",
+  "name": "Xiaomi Home Websocket",
+  "codeowners": [
+    "@alex-savin"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/alex-savin/hassio-integration-xiaomi",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/alex-savin/hassio-integration-xiaomi/issues",
+  "requirements": [
+    "websockets>=15.0.1,<17"
+  ],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

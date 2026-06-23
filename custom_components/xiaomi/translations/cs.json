@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Xiaomi Home Websocket",
+        "description": "Připojte se k doplňku Xiaomi Home websocket a zadejte přihlašovací údaje k vašemu Mi účtu.",
+        "data": {
+          "ws_url": "Adresa URL Websocketu",
+          "username": "Mi účet (e-mail, telefon nebo ID)",
+          "password": "Heslo k Mi účtu",
+          "region": "Region",
+          "device_id": "ID zařízení"
+        }
+      },
+      "verify": {
+        "title": "Dvoufaktorové ověření",
+        "description": "Zadejte ověřovací kód zaslaný na váš registrovaný e-mail nebo telefon.",
+        "data": {
+          "code": "Ověřovací kód"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Již nakonfigurováno. Možná je pouze jedna konfigurace."
+    },
+    "error": {
+      "cannot_connect": "Připojení k doplňku Xiaomi Home se nezdařilo."
+    }
+  }
+}
