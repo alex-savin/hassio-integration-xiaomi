@@ -39,6 +39,7 @@ PLATFORMS = [
     "sensor",
     "binary_sensor",
     "button",
+    "select",
 ]
 
 # Service names registered by this integration, used for cleanup on unload.

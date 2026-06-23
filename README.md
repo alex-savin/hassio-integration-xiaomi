@@ -64,6 +64,8 @@ One device per vacuum, with:
 - **Sensors** — battery, status, fan speed, cleaning area, cleaning time.
 - **Binary sensors** — cleaning, problem, online.
 - **Buttons** — start, stop, pause, return to dock, locate, refresh map, refresh.
+- **Selects** — **Fan Speed** (set the fan power) and **Clean Room** (pick a
+  room from the vacuum's map to start cleaning just that room).
 
 ## Services
 

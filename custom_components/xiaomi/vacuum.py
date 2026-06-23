@@ -13,20 +13,13 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import DOMAIN, UPDATE_SIGNAL
+from .const import (
+    DOMAIN,
+    FAN_SPEED_TO_LEVEL,
+    LEVEL_TO_FAN_SPEED,
+    UPDATE_SIGNAL,
+)
 from .entity import XiaomiEntity
-
-# Named fan speeds mapped to miio/Roborock custom-mode levels. Values vary by
-# model; these cover the common Roborock set and degrade gracefully (an unknown
-# numeric speed is surfaced as its raw string).
-FAN_SPEED_TO_LEVEL = {
-    "quiet": 101,
-    "balanced": 102,
-    "turbo": 103,
-    "max": 104,
-    "max_plus": 105,
-}
-LEVEL_TO_FAN_SPEED = {level: name for name, level in FAN_SPEED_TO_LEVEL.items()}
 
 _ACTIVITY = {
     "cleaning": VacuumActivity.CLEANING,
