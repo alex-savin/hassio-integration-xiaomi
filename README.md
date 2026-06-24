@@ -57,11 +57,11 @@ your email/phone. This is a one-time step per device id.
 One device per vacuum, with:
 
 - **Vacuum** — start, stop, pause, return to dock, locate, fan-speed select,
-  battery, activity (cleaning/returning/docked/paused/idle/error), plus
-  `send_command` for raw RPC.
+  activity (cleaning/returning/docked/paused/idle/error), plus `send_command`
+  for raw RPC. (Battery is exposed as a sensor, not on the vacuum entity.)
 - **Camera** — the live vacuum **map** (rendered PNG with room labels), updated
   during cleans.
-- **Sensors** — battery, status, fan speed, cleaning area, cleaning time.
+- **Sensors** — battery, status, cleaning area, cleaning time.
 - **Binary sensors** — cleaning, problem, online.
 - **Buttons** — start, stop, pause, return to dock, locate, refresh map,
   refresh, and **Clean Target Room** (cleans the room saved in the Target Room

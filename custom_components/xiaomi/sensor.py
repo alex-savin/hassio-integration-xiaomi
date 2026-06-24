@@ -11,7 +11,7 @@ from homeassistant.components.sensor import (
     SensorEntityDescription,
     SensorStateClass,
 )
-from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfArea, UnitOfTime
+from homeassistant.const import PERCENTAGE, UnitOfArea, UnitOfTime
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -55,13 +55,6 @@ SENSOR_DESCRIPTIONS: List[XiaomiSensorDescription] = [
         name="Status",
         icon="mdi:robot-vacuum",
         value_fn=lambda d: d.get("state"),
-    ),
-    XiaomiSensorDescription(
-        key="fan_speed",
-        name="Fan Speed",
-        icon="mdi:fan",
-        entity_category=EntityCategory.DIAGNOSTIC,
-        value_fn=lambda d: d.get("fan_speed"),
     ),
     XiaomiSensorDescription(
         key="cleaning_area",

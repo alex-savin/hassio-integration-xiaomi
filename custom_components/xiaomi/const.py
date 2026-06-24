@@ -22,14 +22,15 @@ CONF_DEVICE_ID = "device_id"
 DEFAULT_REGION = "cn"
 REGIONS = ["cn", "de", "us", "ru", "sg", "tw", "i2"]
 
-# Named fan speeds mapped to miio/Roborock custom-mode levels. Values vary by
-# model; these cover the common Roborock set and degrade gracefully (an unknown
-# numeric speed is surfaced as its raw string).
+# Human-readable fan speed labels mapped to miio/Roborock custom-mode levels.
+# These labels are what the Fan Speed select and the vacuum's fan-speed list
+# show in the UI. Values vary by model; these cover the common Roborock set and
+# degrade gracefully (an unknown numeric speed is surfaced as its raw string).
 FAN_SPEED_TO_LEVEL = {
-    "quiet": 101,
-    "balanced": 102,
-    "turbo": 103,
-    "max": 104,
-    "max_plus": 105,
+    "Quiet": 101,
+    "Balanced": 102,
+    "Turbo": 103,
+    "Max": 104,
+    "Max Plus": 105,
 }
 LEVEL_TO_FAN_SPEED = {level: name for name, level in FAN_SPEED_TO_LEVEL.items()}

@@ -4,6 +4,25 @@ All notable changes to this integration are documented here. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-06-23
+
+### Changed
+
+- **Human-readable fan speed labels.** The Fan Speed select and the vacuum's
+  fan-speed list now show **Quiet, Balanced, Turbo, Max, Max Plus** instead of
+  the raw `quiet`/`max_plus` keys. Automations using the old lowercase strings
+  should switch to the new labels.
+
+### Removed
+
+- **Fan Speed sensor** (`sensor.<vacuum>_fan_speed`). It only surfaced the raw
+  numeric level and duplicated the Fan Speed select; the orphaned entity can be
+  deleted from the entity registry after upgrading.
+- **Deprecated vacuum battery.** Dropped the `battery_level` property and the
+  `BATTERY` supported feature from the vacuum entity (deprecated in Home
+  Assistant, removed in 2026.8). Battery level remains available via the
+  existing `sensor.<vacuum>_battery` linked to the same device.
+
 ## [1.2.0] - 2026-06-23
 
 ### Changed
@@ -38,6 +57,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   entities (vacuum, live map camera, sensors, binary sensors, buttons, selects)
   driven by the companion Xiaomi Home Websocket add-on.
 
+[1.3.0]: https://github.com/alex-savin/hassio-integration-xiaomi/releases/tag/v1.3.0
 [1.2.0]: https://github.com/alex-savin/hassio-integration-xiaomi/releases/tag/v1.2.0
 [1.1.0]: https://github.com/alex-savin/hassio-integration-xiaomi/releases/tag/v1.1.0
 [1.0.0]: https://github.com/alex-savin/hassio-integration-xiaomi/releases/tag/v1.0.0

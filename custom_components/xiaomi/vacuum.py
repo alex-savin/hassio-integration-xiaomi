@@ -66,7 +66,6 @@ class XiaomiVacuum(XiaomiEntity, StateVacuumEntity):
         | VacuumEntityFeature.FAN_SPEED
         | VacuumEntityFeature.LOCATE
         | VacuumEntityFeature.STATE
-        | VacuumEntityFeature.BATTERY
         | VacuumEntityFeature.SEND_COMMAND
     )
 
@@ -85,11 +84,6 @@ class XiaomiVacuum(XiaomiEntity, StateVacuumEntity):
         if device.get("cleaning"):
             return VacuumActivity.CLEANING
         return VacuumActivity.IDLE
-
-    @property
-    def battery_level(self) -> int | None:
-        device = self._device or {}
-        return device.get("battery")
 
     @property
     def fan_speed(self) -> str | None:
