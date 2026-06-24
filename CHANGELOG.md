@@ -1,0 +1,43 @@
+# Changelog
+
+All notable changes to this integration are documented here. The format is
+based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
+project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.2.0] - 2026-06-23
+
+### Changed
+
+- **Room select no longer auto-cleans (behavior change).** The room dropdown
+  (renamed **Clean Room → Target Room**) now *saves* the chosen room as the
+  default cleaning target instead of starting a clean the moment you pick one.
+  The selection is persistent state (restored across restarts), so it reflects
+  the saved room rather than always showing "no selection". The entity id is
+  unchanged (`select.<vacuum>_clean_room`); only the friendly name and behavior
+  change. If you previously relied on selecting a room to start a clean, pair it
+  with the new button below (or call `select.select_option` then the button /
+  `xiaomi.clean_rooms` from an automation).
+
+### Added
+
+- **Clean Target Room button.** Cleans whichever room is saved in the Target
+  Room select; raises a clear error if no room has been selected yet. Like the
+  room select, it appears once the vacuum has reported its rooms.
+
+## [1.1.0]
+
+### Added
+
+- **Fan Speed** and **Clean Room** select entities.
+
+## [1.0.0]
+
+### Added
+
+- Initial release: Xiaomi Home robot vacuums as push-updated Home Assistant
+  entities (vacuum, live map camera, sensors, binary sensors, buttons, selects)
+  driven by the companion Xiaomi Home Websocket add-on.
+
+[1.2.0]: https://github.com/alex-savin/hassio-integration-xiaomi/releases/tag/v1.2.0
+[1.1.0]: https://github.com/alex-savin/hassio-integration-xiaomi/releases/tag/v1.1.0
+[1.0.0]: https://github.com/alex-savin/hassio-integration-xiaomi/releases/tag/v1.0.0

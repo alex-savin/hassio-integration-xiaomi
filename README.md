@@ -63,9 +63,14 @@ One device per vacuum, with:
   during cleans.
 - **Sensors** — battery, status, fan speed, cleaning area, cleaning time.
 - **Binary sensors** — cleaning, problem, online.
-- **Buttons** — start, stop, pause, return to dock, locate, refresh map, refresh.
-- **Selects** — **Fan Speed** (set the fan power) and **Clean Room** (pick a
-  room from the vacuum's map to start cleaning just that room).
+- **Buttons** — start, stop, pause, return to dock, locate, refresh map,
+  refresh, and **Clean Target Room** (cleans the room saved in the Target Room
+  select).
+- **Selects** — **Fan Speed** (set the fan power) and **Target Room** (pick a
+  room from the vacuum's map to save as the default cleaning target). Selecting
+  a room only **stores** the choice (persisted across restarts); it does not
+  start a clean — press the **Clean Target Room** button, or run an automation
+  reading the select, to actually clean it.
 
 ## Services
 

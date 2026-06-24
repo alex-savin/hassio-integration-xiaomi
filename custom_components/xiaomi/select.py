@@ -8,6 +8,7 @@ from homeassistant.components.select import SelectEntity
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.restore_state import RestoreEntity
 
 from .const import DOMAIN, FAN_SPEED_TO_LEVEL, LEVEL_TO_FAN_SPEED, UPDATE_SIGNAL
 from .entity import XiaomiEntity
@@ -81,21 +82,23 @@ class XiaomiFanSpeedSelect(XiaomiEntity, SelectEntity):
         await self._command("set_fan_speed", {"level": level})
 
 
-class XiaomiRoomSelect(XiaomiEntity, SelectEntity):
-    """Dropdown of the vacuum's rooms; selecting one cleans that room.
+class XiaomiRoomSelect(XiaomiEntity, RestoreEntity, SelectEntity):
+    """Dropdown of the vacuum's rooms that saves a default *target* room.
 
-    This is a momentary *action* select, not persistent state: it has no
-    selected value (``current_option`` is always ``None``), so picking a room
-    always starts a clean — including the same room twice in a row.
+    Selecting a room only stores it (persisted across restarts) — it does
+    **not** start a clean. Use the companion "Clean Target Room" button, or your
+    own automation/script reading ``current_option``, to clean the saved room.
+    The chosen room's segment id is mirrored into ``hass.data`` so the button can
+    act on it without re-deriving the label->segment mapping.
     """
 
-    _attr_name = "Clean Room"
+    _attr_name = "Target Room"
     _attr_icon = "mdi:floor-plan"
-    _attr_current_option = None
 
     def __init__(self, did: str, device: Dict[str, Any]) -> None:
         super().__init__(did, device)
         self._attr_unique_id = f"{did}-clean_room"
+        self._selected: str | None = None
 
     def _room_map(self) -> Dict[str, int]:
         """Map each option label to its room segment id.
@@ -125,10 +128,38 @@ class XiaomiRoomSelect(XiaomiEntity, SelectEntity):
     def options(self) -> List[str]:
         return list(self._room_map())
 
+    @property
+    def current_option(self) -> str | None:
+        # Only report a saved room while it still exists in the current map, so
+        # HA never shows a selected option that isn't in the option list.
+        if self._selected and self._selected in self._room_map():
+            return self._selected
+        return None
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        # Restore the previously selected room across restarts. The select is
+        # only created once the vacuum has reported rooms, so the map is already
+        # populated here and the saved label can be validated.
+        last = await self.async_get_last_state()
+        if last and last.state in self._room_map():
+            self._select(last.state)
+            self.async_write_ha_state()
+
     async def async_select_option(self, option: str) -> None:
+        # Save-only: store the chosen room as the default target. Cleaning is
+        # triggered separately (Clean Target Room button, or an automation).
+        if option not in self._room_map():
+            return
+        self._select(option)
+        self.async_write_ha_state()
+
+    def _select(self, option: str) -> None:
+        """Record the chosen room and mirror its segment id into hass.data."""
+        self._selected = option
+        store = self.hass.data.setdefault(DOMAIN, {}).setdefault("target_room", {})
         segment = self._room_map().get(option)
         if segment is None:
-            return
-        await self._command("clean_rooms", {"segments": [segment]})
-        # Momentary: revert the dropdown to "no selection" after firing.
-        self.async_write_ha_state()
+            store.pop(self._did, None)
+        else:
+            store[self._did] = segment
