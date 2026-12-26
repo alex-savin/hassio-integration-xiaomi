@@ -3,112 +3,181 @@
   <img alt="Xiaomi Home for Home Assistant" src="custom_components/xiaomi/brand/logo%402x.png" height="96">
 </picture>
 
-# Xiaomi Home Websocket (Home Assistant Integration)
+# Xiaomi Home Websocket integration for Home Assistant
 
-A Home Assistant custom integration that surfaces your **Xiaomi Home robot
-vacuums** as native HA entities — including a **live map camera** — by consuming
-the websocket published by the companion
-[Xiaomi Home Websocket add-on][addon].
+[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
+[![Lint](https://github.com/alex-savin/hassio-integration-xiaomi/actions/workflows/lint.yml/badge.svg)](https://github.com/alex-savin/hassio-integration-xiaomi/actions/workflows/lint.yml)
 
-```
-[ Xiaomi Home Websocket add-on ]  ⇄  ws:// + HTTP  ⇄  [ this integration ]  ⇄  HA entities
-        (holds the Mi session)                              (push-updated)
-```
+Home Assistant integration for the robot vacuums of a Xiaomi Home account, with a **live map** and cleaning of single rooms. It connects to the Xiaomi Home Websocket app, and receives the state of your vacuums as soon as the app has it.
 
-The add-on is the only component that talks to the Xiaomi cloud and holds your
-account session. This integration pushes your credentials to the add-on once
-(during setup, with 2FA assist), then listens on the websocket for state and
-issues commands over HTTP. It uses **no polling** — entities are pushed via a
-dispatcher signal as snapshots arrive (`iot_class: local_push`).
+## Prerequisites
 
-## Requirements
+- Home Assistant 2025.1 or newer
+- The **[Xiaomi Home Websocket app](https://github.com/alex-savin/hassio-apps/tree/main/xiaomi-ws)**, version 1.1.0 or newer recommended. Apps were called add-ons before Home Assistant 2026.2, and need Home Assistant OS or a supervised installation.
+- A Mi account with a robot vacuum that is set up in the Xiaomi Home app
 
-- The [Xiaomi Home Websocket add-on][addon] installed and running.
-- The add-on's websocket URL, typically `ws://<add-on-hostname>:8080/ws`.
+The Home Assistant app logs in to the Xiaomi cloud and provides the state of your vacuums over a websocket. This integration connects to it and creates the entities.
 
-## Installation
+> **Note:** This integration has the same domain, `xiaomi`, as the [Xiaomi router and camera integration](https://www.home-assistant.io/integrations/xiaomi/) of Home Assistant, and replaces it. You can't use both. The separate *Xiaomi Home*, *Xiaomi BLE* and *Xiaomi Gateway* integrations are not affected.
+
+### Install the app
+
+1. Add the app repository to Home Assistant:
+
+   [![Add the repository to your Home Assistant instance.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Falex-savin%2Fhassio-apps)
+
+   Or open the app store in the settings, click the three dots (⋮) → **Repositories**, and add `https://github.com/alex-savin/hassio-apps`.
+2. Install **Xiaomi Home Websocket** and start it.
+
+The app needs no configuration: your Mi account is entered in the integration. Its options, such as how often to fetch the state and the map, are described in the [app documentation](https://github.com/alex-savin/hassio-apps/tree/main/xiaomi-ws).
+
+## Install the integration
 
 ### HACS (recommended)
 
-1. HACS → Integrations → ⋮ → Custom repositories.
-2. Add `https://github.com/alex-savin/hassio-integration-xiaomi` (category:
-   Integration).
-3. Install **Xiaomi Home Websocket**, then restart Home Assistant.
+HACS is called **Marketplace** since Home Assistant 2026.11.
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=alex-savin&repository=hassio-integration-xiaomi&category=integration)
+
+1. Click the button above. Or open HACS, click the three dots → **Custom repositories**, and add `https://github.com/alex-savin/hassio-integration-xiaomi` with the category **Integration**.
+2. Download **Xiaomi Home Websocket**.
+3. Restart Home Assistant.
 
 ### Manual
 
-Copy `custom_components/xiaomi/` into your HA `config/custom_components/` and
-restart.
+1. Download `xiaomi.zip` from the [latest release](https://github.com/alex-savin/hassio-integration-xiaomi/releases/latest), and extract it in the `custom_components` folder of your Home Assistant configuration directory. This creates the folder `custom_components/xiaomi`.
+2. Restart Home Assistant.
 
-## Setup
+## Configuration
 
-Settings → Devices & Services → **Add Integration** → *Xiaomi Home Websocket*.
+Go to **Settings → Devices & services → Add integration**, and search for **Xiaomi Home Websocket**.
 
-You'll be asked for:
+| Field | Description |
+|-------|-------------|
+| Websocket URL | `ws://a06ed963-xiaomi-ws:8080/ws` if the app was installed from the repository above and runs on the same Home Assistant. **Replace the suggested URL with it.** For another host, see the port configuration in the app documentation |
+| Mi account, password | The email address, phone number or Mi ID of your account, and its password |
+| Region | The region that is set in the Xiaomi Home app: `cn`, `de`, `us`, `ru`, `sg`, `tw` or `i2` (India) |
+| Device ID | How Xiaomi identifies this installation. Keep the generated ID; a new ID has to be verified again |
+| API token | Only if `api_token` is set in the app |
 
-| Field | Notes |
-| --- | --- |
-| Websocket URL | e.g. `ws://xiaomi-ws:8080/ws` (your add-on's hostname). |
-| Mi account | Email, phone, or Mi ID. |
-| Password | Your Mi account password. |
-| Region | `cn`, `de`, `us`, `ru`, `sg`, `tw`, or `i2` — must match your account. |
-| Device ID | Pre-filled with a stable random id; keep it so a verified 2FA trust sticks. |
-| API token | Only if `api_token` is set in the add-on's options. |
+If Xiaomi asks for a verification, it sends a code to your email address or phone, which you enter in the next step. The entities appear once the app has loaded your vacuums.
 
-If your account requires verification, a second step asks for the code sent to
-your email/phone. This is a one-time step per device id.
+If Xiaomi later rejects the password or asks for a verification again, Home Assistant asks you to log in again.
 
-If Xiaomi later rejects the login or asks for a verification again, Home Assistant
-asks you to log in again. To change the URL or the API token, use **Reconfigure**
-in the menu of the integration.
+To change the websocket URL or the API token, use **Reconfigure**. To change the account or the region, remove the integration and add it again.
 
-## Entities
+## Entities (per vacuum)
 
-One device per vacuum, with:
+| Type | Entities |
+|------|----------|
+| Vacuum | Start, stop, pause, return to the dock, locate, fan speed, and raw commands with `vacuum.send_command` |
+| Camera | **Map**, with the names of the rooms. It is updated while the vacuum is cleaning |
+| Sensors | Battery (%), Status, Cleaning Area (m²), Cleaning Time (minutes) |
+| Binary sensors | Cleaning, Problem, Online |
+| Selects | Fan Speed, Target Room |
+| Buttons | Start, Stop, Pause, Return to Dock, Locate, Refresh (the state), Refresh Map, Clean Target Room |
 
-- **Vacuum** — start, stop, pause, return to dock, locate, fan-speed select,
-  activity (cleaning/returning/docked/paused/idle/error), plus `send_command`
-  for raw RPC. (Battery is exposed as a sensor, not on the vacuum entity.)
-- **Camera** — the live vacuum **map** (rendered PNG with room labels), updated
-  during cleans.
-- **Sensors** — battery, status, cleaning area, cleaning time.
-- **Binary sensors** — cleaning, problem, online.
-- **Buttons** — start, stop, pause, return to dock, locate, refresh map,
-  refresh, and **Clean Target Room** (cleans the room saved in the Target Room
-  select).
-- **Selects** — **Fan Speed** (Quiet, Balanced, Turbo, Max, and Gentle for
-  mopping; Max Plus while a vacuum that has it uses it) and **Target Room** (pick a
-  room from the vacuum's map to save as the default cleaning target). Selecting
-  a room only **stores** the choice (persisted across restarts); it does not
-  start a clean — press the **Clean Target Room** button, or run an automation
-  reading the select, to actually clean it.
+**Fan speed:** Quiet, Balanced, Turbo, Max, and Gentle for mopping. Max Plus, which only some newer models have, is only listed while the vacuum uses it. Up to version 1.3.0, Gentle was wrongly called Max Plus.
 
-Entities are unavailable while the add-on can't be reached, or after several failed
-attempts to read the vacuum's status.
+**Target Room** only stores a room, and keeps it across restarts. **Clean Target Room** then cleans it. Both appear once the vacuum has reported its rooms, which it can't do while it is cleaning.
+
+The entities are unavailable while the app can't be reached. If the state of a vacuum can't be read three times in a row, all of its entities except Online are unavailable too.
 
 ## Services
 
-| Service | Fields | Purpose |
-| --- | --- | --- |
-| `xiaomi.clean_rooms` | `did`, `segments` (list), `repeat?` | Clean specific rooms by segment id. |
-| `xiaomi.set_fan_speed` | `did`, `level` | Set a raw miio fan power level. |
-| `xiaomi.send_command` | `did`, `method`, `params?` | Send a raw miio/MIoT RPC (advanced). |
-| `xiaomi.refresh_map` | `did` | Re-download and re-render the map now. |
-| `xiaomi.refresh_devices` | — | Re-fetch the vacuum list from the cloud. |
+Besides the usual `vacuum.*` services (actions), there are:
 
-`did` is the Xiaomi device id, shown in each vacuum's attributes and the device
-page.
+| Service | Fields | Description |
+|---------|--------|-------------|
+| `xiaomi.clean_rooms` | `did`, `segments`, `repeat` (optional, 1 to 3) | Clean one or more rooms |
+| `xiaomi.set_fan_speed` | `did`, `level` | Set the fan power as a number, such as 101 to 105 for Roborock |
+| `xiaomi.send_command` | `did`, `method`, `params` (optional) | Send a raw command to the vacuum |
+| `xiaomi.refresh_map` | `did` | Download the map now |
+| `xiaomi.refresh_devices` | - | Fetch the list of vacuums again |
+
+`did` is the Xiaomi device ID, and `segments` are the numbers of the rooms. Both are attributes of the vacuum entity: `did`, and `rooms` with the `segment_id` and `name` of each room. You can see them in **Tools → States** (**Developer Tools** before Home Assistant 2026.8).
 
 ## Events
 
-- `xiaomi_updated` — fired on every snapshot.
-- `xiaomi_command_status` — fired on command start/finish/error.
+| Event | Description |
+|-------|-------------|
+| `xiaomi_updated` | Fired on each update from the app, with its data in `payload` |
+| `xiaomi_command_status` | Fired when a command has `started`, `finished` or failed (`error`), with `did`, `command`, `status`, `message` and `time` |
 
-## Notes
+`finished` means that the vacuum has accepted the command, not that it is done cleaning.
 
-- Map updates are pulled by HA from the add-on's `map.png` endpoint; a
-  `map_frame` websocket event nudges the camera to refresh during cleans.
-- Querying the Xiaomi cloud too aggressively can trip rate limits; the add-on's
-  poll and map intervals are configurable there.
+## Automation examples
 
-[addon]: https://github.com/alex-savin/hassio-app-xiaomi-ws
+Replace `your_vacuum` with the name of your vacuum in the entity IDs, and `mobile_app_your_phone` with your own notification service.
+
+### Clean rooms when everyone has left
+```yaml
+alias: Vacuum when everyone has left
+triggers:
+  - trigger: state
+    entity_id: zone.home
+    to: '0'
+    for: '00:10:00'
+conditions:
+  - condition: state
+    entity_id: vacuum.your_vacuum
+    state: docked
+  - condition: numeric_state
+    entity_id: sensor.your_vacuum_battery
+    above: 50
+actions:
+  - action: xiaomi.clean_rooms
+    data:
+      did: "{{ state_attr('vacuum.your_vacuum', 'did') }}"
+      segments: [16, 17]  # segment IDs from the rooms attribute
+```
+
+### Send the map when cleaning is done
+```yaml
+alias: Vacuum is done
+triggers:
+  - trigger: state
+    entity_id: vacuum.your_vacuum
+    from: returning
+    to: docked
+actions:
+  - action: notify.mobile_app_your_phone
+    data:
+      title: Vacuum is done
+      message: >-
+        Cleaned {{ states('sensor.your_vacuum_cleaning_area') }} m²
+        in {{ states('sensor.your_vacuum_cleaning_time') }} minutes.
+      data:
+        image: /api/camera_proxy/camera.your_vacuum_map
+```
+
+### Notify if the vacuum has a problem
+```yaml
+alias: Vacuum problem
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.your_vacuum_problem
+    from: 'off'
+    to: 'on'
+actions:
+  - action: notify.mobile_app_your_phone
+    data:
+      title: Vacuum needs help
+      message: The vacuum reports a problem.
+```
+
+## Troubleshooting
+
+| Problem | What to check |
+|---------|---------------|
+| "Failed to connect to the Xiaomi Home add-on" | Is the app running, and is the websocket URL `ws://a06ed963-xiaomi-ws:8080/ws`? This also appears if the app can't reach Xiaomi; its log says so |
+| "The add-on did not accept the API token" | The API token must be the same as `api_token` in the app |
+| No entities | Does the region match the one in the Xiaomi Home app? |
+| No Target Room | The vacuum must have a saved map with rooms. Wait until it is docked |
+| No map | The vacuum uploads its map during or after cleaning. Press **Refresh Map** afterwards |
+
+For more details, set `log_level` to `debug` in the app, and [open an issue](https://github.com/alex-savin/hassio-integration-xiaomi/issues) if that doesn't help.
+
+## License
+
+[MIT](LICENSE)
