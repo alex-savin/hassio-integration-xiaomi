@@ -9,7 +9,8 @@
           "username": "Обліковий запис Mi (email, телефон або ID)",
           "password": "Пароль облікового запису Mi",
           "region": "Регіон",
-          "device_id": "ID пристрою"
+          "device_id": "ID пристрою",
+          "api_token": "Токен API (лише якщо в додатку задано api_token)"
         }
       },
       "verify": {
@@ -18,13 +19,34 @@
         "data": {
           "code": "Код підтвердження"
         }
+      },
+      "reauth_confirm": {
+        "title": "Увійдіть у Xiaomi знову",
+        "description": "Xiaomi більше не приймає збережений вхід {username} або просить підтвердження. Введіть поточний пароль; якщо Xiaomi надішле код, його буде запитано на наступному кроці.",
+        "data": {
+          "password": "Пароль облікового запису Mi"
+        }
+      },
+      "reconfigure": {
+        "title": "Змінити підключення",
+        "description": "Змініть підключення до додатка Xiaomi Home. Залиште токен API порожнім, якщо в додатку його немає.",
+        "data": {
+          "ws_url": "URL-адреса Websocket",
+          "api_token": "Токен API (лише якщо в додатку задано api_token)"
+        }
       }
     },
     "abort": {
-      "single_instance_allowed": "Вже налаштовано. Можлива лише одна конфігурація."
+      "single_instance_allowed": "Вже налаштовано. Можлива лише одна конфігурація.",
+      "reauth_successful": "Підключення оновлено.",
+      "reconfigure_successful": "Підключення оновлено."
     },
     "error": {
-      "cannot_connect": "Не вдалося підключитися до доповнення Xiaomi Home."
+      "cannot_connect": "Не вдалося підключитися до доповнення Xiaomi Home.",
+      "invalid_auth": "Xiaomi відхилила обліковий запис або пароль.",
+      "invalid_code": "Код не прийнято.",
+      "invalid_api_token": "Додаток не прийняв токен API.",
+      "invalid_url": "Це не URL websocket, наприклад ws://host:8080/ws."
     }
   }
 }

@@ -9,7 +9,8 @@
           "username": "Mi アカウント（メールアドレス、電話番号、または ID）",
           "password": "Mi アカウントのパスワード",
           "region": "地域",
-          "device_id": "デバイス ID"
+          "device_id": "デバイス ID",
+          "api_token": "APIトークン（アドオンで api_token を設定している場合のみ）"
         }
       },
       "verify": {
@@ -18,13 +19,34 @@
         "data": {
           "code": "確認コード"
         }
+      },
+      "reauth_confirm": {
+        "title": "Xiaomi に再ログイン",
+        "description": "Xiaomi が {username} の保存済みログインを受け付けなくなったか、確認を求めています。現在のパスワードを入力してください。Xiaomi からコードが送信された場合は、次の画面で入力します。",
+        "data": {
+          "password": "Mi アカウントのパスワード"
+        }
+      },
+      "reconfigure": {
+        "title": "接続の変更",
+        "description": "Xiaomi Home アドオンへの接続を変更します。アドオンに API トークンがない場合は空のままにしてください。",
+        "data": {
+          "ws_url": "Websocket URL",
+          "api_token": "APIトークン（アドオンで api_token を設定している場合のみ）"
+        }
       }
     },
     "abort": {
-      "single_instance_allowed": "すでに設定されています。設定できるのは 1 つのみです。"
+      "single_instance_allowed": "すでに設定されています。設定できるのは 1 つのみです。",
+      "reauth_successful": "接続を更新しました。",
+      "reconfigure_successful": "接続を更新しました。"
     },
     "error": {
-      "cannot_connect": "Xiaomi Home アドオンへの接続に失敗しました。"
+      "cannot_connect": "Xiaomi Home アドオンへの接続に失敗しました。",
+      "invalid_auth": "Xiaomi がアカウントまたはパスワードを拒否しました。",
+      "invalid_code": "コードが受け付けられませんでした。",
+      "invalid_api_token": "アドオンが API トークンを受け付けませんでした。",
+      "invalid_url": "ws://host:8080/ws のような WebSocket URL ではありません。"
     }
   }
 }

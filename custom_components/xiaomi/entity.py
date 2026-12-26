@@ -1,4 +1,4 @@
-"""Shared entity mixin for Xiaomi vacuum platforms."""
+"""Shared entity base for Xiaomi vacuum platforms."""
 
 from __future__ import annotations
 
@@ -6,17 +6,19 @@ from typing import Any, Dict
 
 from homeassistant.core import callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
+from homeassistant.helpers.entity import Entity
 
-from .const import DOMAIN, UPDATE_SIGNAL
+from .const import DOMAIN, MAX_STATUS_FAILURES, UPDATE_SIGNAL
 from .device_info import build_device_info, device_base_name
 from .helpers import async_api_call
 
 
-class XiaomiEntity:
+class XiaomiEntity(Entity):
     """Common behaviour for push-updated Xiaomi vacuum entities.
 
-    Used as a mixin in front of the concrete HA entity base class (vacuum,
+    Goes in front of the concrete HA entity base class (vacuum,
     sensor, camera, …). It reads device state from ``hass.data`` on every
     UPDATE_SIGNAL, exposes consistent device info, and posts commands to the
     add-on over HTTP.
@@ -24,6 +26,8 @@ class XiaomiEntity:
 
     _attr_should_poll = False
     _attr_has_entity_name = True
+    # Whether the entity says something useful while the status can't be read.
+    _needs_status = True
 
     def __init__(self, did: str, device: Dict[str, Any]) -> None:
         self._did = did
@@ -42,11 +46,18 @@ class XiaomiEntity:
 
     @callback
     def _handle_update(self) -> None:
-        self._attr_available = self._device is not None
+        device = self._device
+        self._attr_available = (
+            device is not None
+            and self.hass.data[DOMAIN].get("connected", False)
+            and not (
+                self._needs_status and device.get("failures", 0) >= MAX_STATUS_FAILURES
+            )
+        )
         self.async_write_ha_state()
 
     @property
-    def device_info(self) -> Dict[str, Any]:
+    def device_info(self) -> DeviceInfo:
         return build_device_info(self._did, self._device or {}, self._base_name)
 
     @property

@@ -9,7 +9,8 @@
           "username": "Cuenta Mi (correo electrónico, teléfono o ID)",
           "password": "Contraseña de la cuenta Mi",
           "region": "Región",
-          "device_id": "ID del dispositivo"
+          "device_id": "ID del dispositivo",
+          "api_token": "Token de API (solo si api_token está definido en el complemento)"
         }
       },
       "verify": {
@@ -18,13 +19,34 @@
         "data": {
           "code": "Código de verificación"
         }
+      },
+      "reauth_confirm": {
+        "title": "Vuelve a iniciar sesión en Xiaomi",
+        "description": "Xiaomi ya no acepta el inicio de sesión guardado de {username} o pide una verificación. Introduce la contraseña actual; si Xiaomi envía un código, se te pedirá a continuación.",
+        "data": {
+          "password": "Contraseña de la cuenta Mi"
+        }
+      },
+      "reconfigure": {
+        "title": "Cambiar la conexión",
+        "description": "Cambia la conexión con el complemento Xiaomi Home. Deja vacío el token de API si el complemento no tiene ninguno.",
+        "data": {
+          "ws_url": "URL del Websocket",
+          "api_token": "Token de API (solo si api_token está definido en el complemento)"
+        }
       }
     },
     "abort": {
-      "single_instance_allowed": "Ya está configurado. Solo es posible una única configuración."
+      "single_instance_allowed": "Ya está configurado. Solo es posible una única configuración.",
+      "reauth_successful": "La conexión se actualizó.",
+      "reconfigure_successful": "La conexión se actualizó."
     },
     "error": {
-      "cannot_connect": "No se pudo conectar con el complemento de Xiaomi Home."
+      "cannot_connect": "No se pudo conectar con el complemento de Xiaomi Home.",
+      "invalid_auth": "Xiaomi rechazó la cuenta o la contraseña.",
+      "invalid_code": "El código no fue aceptado.",
+      "invalid_api_token": "El complemento no aceptó el token de API.",
+      "invalid_url": "Esto no es una URL de websocket, como ws://host:8080/ws."
     }
   }
 }

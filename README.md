@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="custom_components/xiaomi/brand/dark_logo%402x.png">
+  <img alt="Xiaomi Home for Home Assistant" src="custom_components/xiaomi/brand/logo%402x.png" height="96">
+</picture>
+
 # Xiaomi Home Websocket (Home Assistant Integration)
 
 A Home Assistant custom integration that surfaces your **Xiaomi Home robot
@@ -48,9 +53,14 @@ You'll be asked for:
 | Password | Your Mi account password. |
 | Region | `cn`, `de`, `us`, `ru`, `sg`, `tw`, or `i2` — must match your account. |
 | Device ID | Pre-filled with a stable random id; keep it so a verified 2FA trust sticks. |
+| API token | Only if `api_token` is set in the add-on's options. |
 
 If your account requires verification, a second step asks for the code sent to
 your email/phone. This is a one-time step per device id.
+
+If Xiaomi later rejects the login or asks for a verification again, Home Assistant
+asks you to log in again. To change the URL or the API token, use **Reconfigure**
+in the menu of the integration.
 
 ## Entities
 
@@ -66,11 +76,15 @@ One device per vacuum, with:
 - **Buttons** — start, stop, pause, return to dock, locate, refresh map,
   refresh, and **Clean Target Room** (cleans the room saved in the Target Room
   select).
-- **Selects** — **Fan Speed** (set the fan power) and **Target Room** (pick a
+- **Selects** — **Fan Speed** (Quiet, Balanced, Turbo, Max, and Gentle for
+  mopping; Max Plus while a vacuum that has it uses it) and **Target Room** (pick a
   room from the vacuum's map to save as the default cleaning target). Selecting
   a room only **stores** the choice (persisted across restarts); it does not
   start a clean — press the **Clean Target Room** button, or run an automation
   reading the select, to actually clean it.
+
+Entities are unavailable while the add-on can't be reached, or after several failed
+attempts to read the vacuum's status.
 
 ## Services
 

@@ -1,0 +1,6 @@
+# Install with the package_constraints.txt of Home Assistant; see lint.yml.
+pytest-homeassistant-custom-component
+websockets>=15.0.1,<17
+# Home Assistant installs these when it needs them; its constraints pin them
+PyTurboJPEG
+habluetooth

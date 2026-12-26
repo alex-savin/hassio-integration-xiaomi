@@ -9,7 +9,8 @@
           "username": "小米账号（邮箱、手机号或 ID）",
           "password": "小米账号密码",
           "region": "地区",
-          "device_id": "设备 ID"
+          "device_id": "设备 ID",
+          "api_token": "API 令牌（仅当加载项中设置了 api_token 时）"
         }
       },
       "verify": {
@@ -18,13 +19,34 @@
         "data": {
           "code": "验证码"
         }
+      },
+      "reauth_confirm": {
+        "title": "重新登录小米",
+        "description": "小米不再接受 {username} 已保存的登录，或要求进行验证。请输入当前密码；如果小米发送验证码，下一步会要求输入。",
+        "data": {
+          "password": "小米账号密码"
+        }
+      },
+      "reconfigure": {
+        "title": "更改连接",
+        "description": "更改与 Xiaomi Home 加载项的连接。如果加载项没有 API 令牌，请留空。",
+        "data": {
+          "ws_url": "Websocket 地址",
+          "api_token": "API 令牌（仅当加载项中设置了 api_token 时）"
+        }
       }
     },
     "abort": {
-      "single_instance_allowed": "已配置。只能进行一次配置。"
+      "single_instance_allowed": "已配置。只能进行一次配置。",
+      "reauth_successful": "连接已更新。",
+      "reconfigure_successful": "连接已更新。"
     },
     "error": {
-      "cannot_connect": "无法连接到米家加载项。"
+      "cannot_connect": "无法连接到米家加载项。",
+      "invalid_auth": "小米拒绝了该账号或密码。",
+      "invalid_code": "验证码未被接受。",
+      "invalid_api_token": "加载项未接受 API 令牌。",
+      "invalid_url": "这不是 WebSocket 地址，例如 ws://host:8080/ws。"
     }
   }
 }

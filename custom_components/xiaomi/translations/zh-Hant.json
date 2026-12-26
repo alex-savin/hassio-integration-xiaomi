@@ -9,7 +9,8 @@
           "username": "小米帳號（電子郵件、電話或 ID）",
           "password": "小米帳號密碼",
           "region": "地區",
-          "device_id": "裝置 ID"
+          "device_id": "裝置 ID",
+          "api_token": "API 權杖（僅當附加元件中設定了 api_token 時）"
         }
       },
       "verify": {
@@ -18,13 +19,34 @@
         "data": {
           "code": "驗證碼"
         }
+      },
+      "reauth_confirm": {
+        "title": "重新登入小米",
+        "description": "小米不再接受 {username} 已儲存的登入，或要求進行驗證。請輸入目前的密碼；如果小米傳送驗證碼，下一步會要求輸入。",
+        "data": {
+          "password": "小米帳號密碼"
+        }
+      },
+      "reconfigure": {
+        "title": "變更連線",
+        "description": "變更與 Xiaomi Home 附加元件的連線。如果附加元件沒有 API 權杖，請留空。",
+        "data": {
+          "ws_url": "Websocket 網址",
+          "api_token": "API 權杖（僅當附加元件中設定了 api_token 時）"
+        }
       }
     },
     "abort": {
-      "single_instance_allowed": "已設定完成。僅能進行單一設定。"
+      "single_instance_allowed": "已設定完成。僅能進行單一設定。",
+      "reauth_successful": "連線已更新。",
+      "reconfigure_successful": "連線已更新。"
     },
     "error": {
-      "cannot_connect": "無法連線至 Xiaomi Home 附加元件。"
+      "cannot_connect": "無法連線至 Xiaomi Home 附加元件。",
+      "invalid_auth": "小米拒絕了該帳號或密碼。",
+      "invalid_code": "驗證碼未被接受。",
+      "invalid_api_token": "附加元件未接受 API 權杖。",
+      "invalid_url": "這不是 WebSocket 網址，例如 ws://host:8080/ws。"
     }
   }
 }

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any, Dict
 
+from homeassistant.helpers.device_registry import DeviceInfo
+
 from .const import DOMAIN
 
 
@@ -32,13 +34,11 @@ def _manufacturer(model: str | None) -> str:
     }.get(brand, brand.capitalize() or "Xiaomi")
 
 
-def build_device_info(
-    did: str, device: Dict[str, Any], base_name: str
-) -> Dict[str, Any]:
+def build_device_info(did: str, device: Dict[str, Any], base_name: str) -> DeviceInfo:
     model = device.get("model")
-    return {
-        "identifiers": {(DOMAIN, did)},
-        "manufacturer": _manufacturer(model),
-        "name": base_name,
-        "model": model,
-    }
+    return DeviceInfo(
+        identifiers={(DOMAIN, did)},
+        manufacturer=_manufacturer(model),
+        name=base_name,
+        model=model,
+    )
