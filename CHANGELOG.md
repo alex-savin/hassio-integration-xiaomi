@@ -6,6 +6,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-26
+
 ### Added
 
 - Icon and logos, shipped in `custom_components/xiaomi/brand/` (shown by Home
@@ -90,6 +92,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   entities (vacuum, live map camera, sensors, binary sensors, buttons, selects)
   driven by the companion Xiaomi Home Websocket add-on.
 
+[1.4.0]: https://github.com/alex-savin/hassio-integration-xiaomi/releases/tag/v1.4.0
 [1.3.0]: https://github.com/alex-savin/hassio-integration-xiaomi/releases/tag/v1.3.0
 [1.2.0]: https://github.com/alex-savin/hassio-integration-xiaomi/releases/tag/v1.2.0
 [1.1.0]: https://github.com/alex-savin/hassio-integration-xiaomi/releases/tag/v1.1.0
