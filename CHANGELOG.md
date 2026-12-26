@@ -10,6 +10,32 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Icon and logos, shipped in `custom_components/xiaomi/brand/` (shown by Home
   Assistant 2026.3 and later).
+- Home Assistant asks for a new login if Xiaomi rejects the stored one or wants a
+  verification. Asking while the add-on is running needs an add-on version newer
+  than 1.0.0.
+- Reconfigure the URL of the add-on, and its optional API token.
+- Tests.
+
+### Changed
+
+- **The fan speed 105 is now called Gentle, not Max Plus.** It is the speed for
+  mopping, and the weakest one. Automations that set `Max Plus` to clean stronger
+  should use `Max`. `Max Plus` is now 108, which only some newer models have.
+- Entities are unavailable while the add-on can't be reached, instead of keeping
+  their last state.
+
+### Fixed
+
+- Setup succeeded without any entities if Xiaomi asked for a verification.
+- A failed status poll showed the vacuum as idle and cleared its sensors. The last
+  state now stays until three polls in a row have failed.
+- The list of rooms got lost when the add-on was restarted during a cleaning.
+- Setup said "failed to connect" for a wrong password or code, and gave up before
+  a slow login was done. A websocket URL without `/ws` did not work.
+- Verification codes with special characters were sent wrong.
+- The `clean_rooms` and other services accept a `did` written as a number.
+- An unknown fan speed is an error, instead of being ignored.
+- A lost connection is logged once, not on every attempt to reconnect.
 
 ## [1.3.0] - 2026-06-23
 

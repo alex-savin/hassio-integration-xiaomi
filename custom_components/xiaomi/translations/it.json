@@ -9,7 +9,8 @@
           "username": "Account Mi (email, telefono o ID)",
           "password": "Password account Mi",
           "region": "Regione",
-          "device_id": "ID dispositivo"
+          "device_id": "ID dispositivo",
+          "api_token": "Token API (solo se api_token è impostato nel componente aggiuntivo)"
         }
       },
       "verify": {
@@ -18,13 +19,34 @@
         "data": {
           "code": "Codice di verifica"
         }
+      },
+      "reauth_confirm": {
+        "title": "Accedi di nuovo a Xiaomi",
+        "description": "Xiaomi non accetta più l'accesso salvato di {username} o richiede una verifica. Inserisci la password attuale; se Xiaomi invia un codice, ti verrà chiesto subito dopo.",
+        "data": {
+          "password": "Password account Mi"
+        }
+      },
+      "reconfigure": {
+        "title": "Modifica la connessione",
+        "description": "Modifica la connessione al componente aggiuntivo Xiaomi Home. Lascia vuoto il token API se il componente aggiuntivo non ne ha uno.",
+        "data": {
+          "ws_url": "URL Websocket",
+          "api_token": "Token API (solo se api_token è impostato nel componente aggiuntivo)"
+        }
       }
     },
     "abort": {
-      "single_instance_allowed": "Gia configurato. e possibile una sola configurazione."
+      "single_instance_allowed": "Gia configurato. e possibile una sola configurazione.",
+      "reauth_successful": "La connessione è stata aggiornata.",
+      "reconfigure_successful": "La connessione è stata aggiornata."
     },
     "error": {
-      "cannot_connect": "Impossibile connettersi al componente aggiuntivo di Xiaomi Home."
+      "cannot_connect": "Impossibile connettersi al componente aggiuntivo di Xiaomi Home.",
+      "invalid_auth": "Xiaomi ha rifiutato l'account o la password.",
+      "invalid_code": "Il codice non è stato accettato.",
+      "invalid_api_token": "Il componente aggiuntivo non ha accettato il token API.",
+      "invalid_url": "Questo non è un URL websocket, come ws://host:8080/ws."
     }
   }
 }

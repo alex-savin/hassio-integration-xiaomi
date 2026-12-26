@@ -29,7 +29,8 @@ def _has_error(device: Dict[str, Any]) -> bool:
 
 @dataclass(frozen=True, kw_only=True)
 class XiaomiBinarySensorDescription(BinarySensorEntityDescription):
-    value_fn: Callable[[Dict[str, Any]], bool]
+    value_fn: Callable[[Dict[str, Any]], bool | None]
+    needs_status: bool = True
 
 
 BINARY_SENSOR_DESCRIPTIONS: List[XiaomiBinarySensorDescription] = [
@@ -37,7 +38,7 @@ BINARY_SENSOR_DESCRIPTIONS: List[XiaomiBinarySensorDescription] = [
         key="cleaning",
         name="Cleaning",
         device_class=BinarySensorDeviceClass.RUNNING,
-        value_fn=lambda d: bool(d.get("cleaning")),
+        value_fn=lambda d: d.get("cleaning"),
     ),
     XiaomiBinarySensorDescription(
         key="problem",
@@ -52,6 +53,7 @@ BINARY_SENSOR_DESCRIPTIONS: List[XiaomiBinarySensorDescription] = [
         device_class=BinarySensorDeviceClass.CONNECTIVITY,
         entity_category=EntityCategory.DIAGNOSTIC,
         value_fn=lambda d: bool(d.get("online")),
+        needs_status=False,
     ),
 ]
 
@@ -93,6 +95,7 @@ class XiaomiBinarySensor(XiaomiEntity, BinarySensorEntity):
         super().__init__(did, device)
         self.entity_description = description
         self._attr_unique_id = f"{did}-{description.key}"
+        self._needs_status = description.needs_status
 
     @property
     def is_on(self) -> bool | None:

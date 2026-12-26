@@ -9,7 +9,8 @@
           "username": "Mi-account (e-mail, telefoon of ID)",
           "password": "Mi-accountwachtwoord",
           "region": "Regio",
-          "device_id": "Apparaat-ID"
+          "device_id": "Apparaat-ID",
+          "api_token": "API-token (alleen als api_token is ingesteld in de add-on)"
         }
       },
       "verify": {
@@ -18,13 +19,34 @@
         "data": {
           "code": "Verificatiecode"
         }
+      },
+      "reauth_confirm": {
+        "title": "Opnieuw aanmelden bij Xiaomi",
+        "description": "Xiaomi accepteert de opgeslagen aanmelding van {username} niet meer of vraagt om een verificatie. Voer het huidige wachtwoord in; als Xiaomi een code stuurt, wordt daar daarna om gevraagd.",
+        "data": {
+          "password": "Mi-accountwachtwoord"
+        }
+      },
+      "reconfigure": {
+        "title": "Verbinding wijzigen",
+        "description": "Wijzig de verbinding met de Xiaomi Home-add-on. Laat het API-token leeg als de add-on er geen heeft.",
+        "data": {
+          "ws_url": "Websocket-URL",
+          "api_token": "API-token (alleen als api_token is ingesteld in de add-on)"
+        }
       }
     },
     "abort": {
-      "single_instance_allowed": "Al geconfigureerd. Er is slechts één configuratie mogelijk."
+      "single_instance_allowed": "Al geconfigureerd. Er is slechts één configuratie mogelijk.",
+      "reauth_successful": "De verbinding is bijgewerkt.",
+      "reconfigure_successful": "De verbinding is bijgewerkt."
     },
     "error": {
-      "cannot_connect": "Kan geen verbinding maken met de Xiaomi Home-add-on."
+      "cannot_connect": "Kan geen verbinding maken met de Xiaomi Home-add-on.",
+      "invalid_auth": "Xiaomi heeft het account of wachtwoord geweigerd.",
+      "invalid_code": "De code is niet geaccepteerd.",
+      "invalid_api_token": "De add-on heeft het API-token niet geaccepteerd.",
+      "invalid_url": "Dit is geen websocket-URL, zoals ws://host:8080/ws."
     }
   }
 }

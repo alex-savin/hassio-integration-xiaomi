@@ -9,7 +9,8 @@
           "username": "Mi-konto (e-mail, telefon eller ID)",
           "password": "Adgangskode til Mi-konto",
           "region": "Region",
-          "device_id": "Enheds-ID"
+          "device_id": "Enheds-ID",
+          "api_token": "API-token (kun hvis api_token er angivet i tilføjelsen)"
         }
       },
       "verify": {
@@ -18,13 +19,34 @@
         "data": {
           "code": "Bekræftelseskode"
         }
+      },
+      "reauth_confirm": {
+        "title": "Log ind på Xiaomi igen",
+        "description": "Xiaomi accepterer ikke længere det gemte login for {username} eller beder om en bekræftelse. Indtast den aktuelle adgangskode; hvis Xiaomi sender en kode, bliver du bedt om den bagefter.",
+        "data": {
+          "password": "Adgangskode til Mi-konto"
+        }
+      },
+      "reconfigure": {
+        "title": "Skift forbindelsen",
+        "description": "Skift forbindelsen til Xiaomi Home-tilføjelsen. Lad API-token være tomt, hvis tilføjelsen ikke har et.",
+        "data": {
+          "ws_url": "Websocket-URL",
+          "api_token": "API-token (kun hvis api_token er angivet i tilføjelsen)"
+        }
       }
     },
     "abort": {
-      "single_instance_allowed": "Allerede konfigureret. Kun én konfiguration er mulig."
+      "single_instance_allowed": "Allerede konfigureret. Kun én konfiguration er mulig.",
+      "reauth_successful": "Forbindelsen blev opdateret.",
+      "reconfigure_successful": "Forbindelsen blev opdateret."
     },
     "error": {
-      "cannot_connect": "Kunne ikke oprette forbindelse til Xiaomi Home-tilføjelsen."
+      "cannot_connect": "Kunne ikke oprette forbindelse til Xiaomi Home-tilføjelsen.",
+      "invalid_auth": "Xiaomi afviste kontoen eller adgangskoden.",
+      "invalid_code": "Koden blev ikke accepteret.",
+      "invalid_api_token": "Tilføjelsen accepterede ikke API-tokenet.",
+      "invalid_url": "Dette er ikke en websocket-URL, f.eks. ws://host:8080/ws."
     }
   }
 }

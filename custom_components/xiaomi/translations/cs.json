@@ -9,7 +9,8 @@
           "username": "Mi účet (e-mail, telefon nebo ID)",
           "password": "Heslo k Mi účtu",
           "region": "Region",
-          "device_id": "ID zařízení"
+          "device_id": "ID zařízení",
+          "api_token": "API token (jen pokud je v doplňku nastaven api_token)"
         }
       },
       "verify": {
@@ -18,13 +19,34 @@
         "data": {
           "code": "Ověřovací kód"
         }
+      },
+      "reauth_confirm": {
+        "title": "Přihlaste se znovu k Xiaomi",
+        "description": "Xiaomi už nepřijímá uložené přihlášení uživatele {username} nebo vyžaduje ověření. Zadejte aktuální heslo; pokud Xiaomi pošle kód, budete na něj dotázáni v dalším kroku.",
+        "data": {
+          "password": "Heslo k Mi účtu"
+        }
+      },
+      "reconfigure": {
+        "title": "Změna připojení",
+        "description": "Změňte připojení k doplňku Xiaomi Home. Pokud doplněk nemá API token, nechte pole prázdné.",
+        "data": {
+          "ws_url": "Adresa URL Websocketu",
+          "api_token": "API token (jen pokud je v doplňku nastaven api_token)"
+        }
       }
     },
     "abort": {
-      "single_instance_allowed": "Již nakonfigurováno. Možná je pouze jedna konfigurace."
+      "single_instance_allowed": "Již nakonfigurováno. Možná je pouze jedna konfigurace.",
+      "reauth_successful": "Připojení bylo aktualizováno.",
+      "reconfigure_successful": "Připojení bylo aktualizováno."
     },
     "error": {
-      "cannot_connect": "Připojení k doplňku Xiaomi Home se nezdařilo."
+      "cannot_connect": "Připojení k doplňku Xiaomi Home se nezdařilo.",
+      "invalid_auth": "Xiaomi odmítlo účet nebo heslo.",
+      "invalid_code": "Kód nebyl přijat.",
+      "invalid_api_token": "Doplněk nepřijal API token.",
+      "invalid_url": "Toto není adresa websocketu, např. ws://host:8080/ws."
     }
   }
 }

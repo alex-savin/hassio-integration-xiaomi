@@ -9,7 +9,8 @@
           "username": "Konto Mi (e-mail, telefon lub ID)",
           "password": "Hasło do konta Mi",
           "region": "Region",
-          "device_id": "ID urządzenia"
+          "device_id": "ID urządzenia",
+          "api_token": "Token API (tylko jeśli w dodatku ustawiono api_token)"
         }
       },
       "verify": {
@@ -18,13 +19,34 @@
         "data": {
           "code": "Kod weryfikacyjny"
         }
+      },
+      "reauth_confirm": {
+        "title": "Zaloguj się ponownie do Xiaomi",
+        "description": "Xiaomi nie akceptuje już zapisanego logowania użytkownika {username} lub prosi o weryfikację. Wprowadź aktualne hasło; jeśli Xiaomi wyśle kod, poprosimy o niego w następnym kroku.",
+        "data": {
+          "password": "Hasło do konta Mi"
+        }
+      },
+      "reconfigure": {
+        "title": "Zmień połączenie",
+        "description": "Zmień połączenie z dodatkiem Xiaomi Home. Pozostaw token API pusty, jeśli dodatek go nie ma.",
+        "data": {
+          "ws_url": "Adres URL Websocket",
+          "api_token": "Token API (tylko jeśli w dodatku ustawiono api_token)"
+        }
       }
     },
     "abort": {
-      "single_instance_allowed": "Już skonfigurowano. Możliwa jest tylko jedna konfiguracja."
+      "single_instance_allowed": "Już skonfigurowano. Możliwa jest tylko jedna konfiguracja.",
+      "reauth_successful": "Połączenie zostało zaktualizowane.",
+      "reconfigure_successful": "Połączenie zostało zaktualizowane."
     },
     "error": {
-      "cannot_connect": "Nie udało się połączyć z dodatkiem Xiaomi Home."
+      "cannot_connect": "Nie udało się połączyć z dodatkiem Xiaomi Home.",
+      "invalid_auth": "Xiaomi odrzuciło konto lub hasło.",
+      "invalid_code": "Kod nie został zaakceptowany.",
+      "invalid_api_token": "Dodatek nie zaakceptował tokena API.",
+      "invalid_url": "To nie jest adres URL websocket, np. ws://host:8080/ws."
     }
   }
 }

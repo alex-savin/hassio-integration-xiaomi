@@ -10,7 +10,13 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 
-from .const import DOMAIN, FAN_SPEED_TO_LEVEL, LEVEL_TO_FAN_SPEED, UPDATE_SIGNAL
+from .const import (
+    DOMAIN,
+    FAN_SPEED_TO_LEVEL,
+    LEVEL_TO_FAN_SPEED,
+    UPDATE_SIGNAL,
+    fan_speed_options,
+)
 from .entity import XiaomiEntity
 
 
@@ -28,7 +34,12 @@ async def async_setup_entry(
     # make the select.select_first/next/last helpers divide by zero). It is
     # added later automatically when rooms appear, via the UPDATE_SIGNAL re-run.
     specs: tuple[
-        tuple[str, type[SelectEntity], Callable[[Dict[str, Any]], bool]], ...
+        tuple[
+            str,
+            type[XiaomiFanSpeedSelect | XiaomiRoomSelect],
+            Callable[[Dict[str, Any]], bool],
+        ],
+        ...,
     ] = (
         ("fan_speed", XiaomiFanSpeedSelect, lambda _device: True),
         ("clean_room", XiaomiRoomSelect, _has_rooms),
@@ -59,11 +70,14 @@ class XiaomiFanSpeedSelect(XiaomiEntity, SelectEntity):
 
     _attr_name = "Fan Speed"
     _attr_icon = "mdi:fan"
-    _attr_options = list(FAN_SPEED_TO_LEVEL)
 
     def __init__(self, did: str, device: Dict[str, Any]) -> None:
         super().__init__(did, device)
         self._attr_unique_id = f"{did}-fan_speed"
+
+    @property
+    def options(self) -> List[str]:
+        return fan_speed_options((self._device or {}).get("fan_speed"))
 
     @property
     def current_option(self) -> str | None:

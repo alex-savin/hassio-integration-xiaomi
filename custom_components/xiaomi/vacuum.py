@@ -10,6 +10,7 @@ from homeassistant.components.vacuum import (
     VacuumEntityFeature,
 )
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -18,6 +19,7 @@ from .const import (
     FAN_SPEED_TO_LEVEL,
     LEVEL_TO_FAN_SPEED,
     UPDATE_SIGNAL,
+    fan_speed_options,
 )
 from .entity import XiaomiEntity
 
@@ -57,7 +59,6 @@ async def async_setup_entry(
 class XiaomiVacuum(XiaomiEntity, StateVacuumEntity):
     # The vacuum is the primary entity, so it inherits the device's own name.
     _attr_name = None
-    _attr_fan_speed_list = list(FAN_SPEED_TO_LEVEL)
     _attr_supported_features = (
         VacuumEntityFeature.START
         | VacuumEntityFeature.STOP
@@ -83,7 +84,11 @@ class XiaomiVacuum(XiaomiEntity, StateVacuumEntity):
             return _ACTIVITY[state]
         if device.get("cleaning"):
             return VacuumActivity.CLEANING
-        return VacuumActivity.IDLE
+        return None
+
+    @property
+    def fan_speed_list(self) -> list[str]:
+        return fan_speed_options((self._device or {}).get("fan_speed"))
 
     @property
     def fan_speed(self) -> str | None:
@@ -124,8 +129,11 @@ class XiaomiVacuum(XiaomiEntity, StateVacuumEntity):
         if level is None:
             try:
                 level = int(fan_speed)
-            except (TypeError, ValueError):
-                return
+            except (TypeError, ValueError) as err:
+                raise ServiceValidationError(
+                    f"Unknown fan speed {fan_speed}; use one of "
+                    f"{', '.join(self.fan_speed_list)}"
+                ) from err
         await self._command("set_fan_speed", {"level": level})
 
     async def async_send_command(

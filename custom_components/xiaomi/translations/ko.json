@@ -9,7 +9,8 @@
           "username": "Mi 계정 (이메일, 전화번호 또는 ID)",
           "password": "Mi 계정 비밀번호",
           "region": "지역",
-          "device_id": "기기 ID"
+          "device_id": "기기 ID",
+          "api_token": "API 토큰 (애드온에 api_token이 설정된 경우에만)"
         }
       },
       "verify": {
@@ -18,13 +19,34 @@
         "data": {
           "code": "인증 코드"
         }
+      },
+      "reauth_confirm": {
+        "title": "Xiaomi에 다시 로그인",
+        "description": "Xiaomi가 {username}의 저장된 로그인을 더 이상 허용하지 않거나 인증을 요구합니다. 현재 비밀번호를 입력하세요. Xiaomi가 코드를 보내면 다음 단계에서 입력합니다.",
+        "data": {
+          "password": "Mi 계정 비밀번호"
+        }
+      },
+      "reconfigure": {
+        "title": "연결 변경",
+        "description": "Xiaomi Home 애드온 연결을 변경합니다. 애드온에 API 토큰이 없으면 비워 두세요.",
+        "data": {
+          "ws_url": "웹소켓 URL",
+          "api_token": "API 토큰 (애드온에 api_token이 설정된 경우에만)"
+        }
       }
     },
     "abort": {
-      "single_instance_allowed": "이미 구성되어 있습니다. 하나의 구성만 가능합니다."
+      "single_instance_allowed": "이미 구성되어 있습니다. 하나의 구성만 가능합니다.",
+      "reauth_successful": "연결이 업데이트되었습니다.",
+      "reconfigure_successful": "연결이 업데이트되었습니다."
     },
     "error": {
-      "cannot_connect": "Xiaomi Home 애드온에 연결하지 못했습니다."
+      "cannot_connect": "Xiaomi Home 애드온에 연결하지 못했습니다.",
+      "invalid_auth": "Xiaomi가 계정 또는 비밀번호를 거부했습니다.",
+      "invalid_code": "코드가 승인되지 않았습니다.",
+      "invalid_api_token": "애드온이 API 토큰을 승인하지 않았습니다.",
+      "invalid_url": "ws://host:8080/ws와 같은 웹소켓 URL이 아닙니다."
     }
   }
 }
