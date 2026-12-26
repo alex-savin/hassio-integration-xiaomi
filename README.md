@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="custom_components/xiaomi/brand/dark_logo%402x.png">
+  <img alt="Xiaomi Home for Home Assistant" src="custom_components/xiaomi/brand/logo%402x.png" height="96">
+</picture>
+
 # Xiaomi Home Websocket (Home Assistant Integration)
 
 A Home Assistant custom integration that surfaces your **Xiaomi Home robot
