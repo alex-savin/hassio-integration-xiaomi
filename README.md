@@ -8,12 +8,12 @@
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Lint](https://github.com/alex-savin/hassio-integration-xiaomi/actions/workflows/lint.yml/badge.svg)](https://github.com/alex-savin/hassio-integration-xiaomi/actions/workflows/lint.yml)
 
-Home Assistant integration for the robot vacuums of a Xiaomi Home account, with a **live map** and cleaning of single rooms. It connects to the Xiaomi Home Websocket app, and receives the state of your vacuums as soon as the app has it.
+Home Assistant integration for the robot vacuums of a Xiaomi Home account, with a **live map**, cleaning of single rooms, and **dashboard cards**. It connects to the Xiaomi Home Websocket app, and receives the state of your vacuums as soon as the app has it.
 
 ## Prerequisites
 
 - Home Assistant 2025.1 or newer
-- The **[Xiaomi Home Websocket app](https://github.com/alex-savin/hassio-apps/tree/main/xiaomi-ws)**, version 1.1.0 or newer recommended. Apps were called add-ons before Home Assistant 2026.2, and need Home Assistant OS or a supervised installation.
+- The **[Xiaomi Home Websocket app](https://github.com/alex-savin/hassio-apps/tree/main/xiaomi-ws)**, version 1.2.0 or newer recommended. The dashboard cards need it for the map and for when a room was last cleaned. Apps were called add-ons before Home Assistant 2026.2, and need Home Assistant OS or a supervised installation.
 - A Mi account with a robot vacuum that is set up in the Xiaomi Home app
 
 The Home Assistant app logs in to the Xiaomi cloud and provides the state of your vacuums over a websocket. This integration connects to it and creates the entities.
@@ -83,6 +83,32 @@ To change the websocket URL or the API token, use **Reconfigure**. To change the
 
 The entities are unavailable while the app can't be reached. If the state of a vacuum can't be read three times in a row, all of its entities except Online are unavailable too.
 
+## Dashboard cards
+
+<img alt="The map card while cleaning and the compact card in the light theme, the rooms card and the compact card in the dark theme" src="assets/cards.png" width="720">
+
+The integration brings three cards, with nothing else to install. Edit a dashboard, add a card, search for "Xiaomi" in the list of cards, and choose your vacuum. If the cards aren't in the list after an update, reload the page.
+
+| Card | Shows |
+|------|-------|
+| Xiaomi vacuum map (`custom:xiaomi-map-card`) | The floor plan. Tap rooms to choose them, set the suction and how often to go over each room, and start. While cleaning, it shows the path, the area, the time and the rooms that are done. If the vacuum is stuck, it says why and what to do |
+| Xiaomi vacuum rooms (`custom:xiaomi-rooms-card`) | When each room was last cleaned, with a switch for each one. The rooms that are due are switched on already |
+| Xiaomi vacuum compact (`custom:xiaomi-compact-card`) | One row with the state, and the buttons for right now |
+
+- **When a room was last cleaned** is recorded by the app, starting with version 1.2.0. It counts a room once the vacuum has covered at least half of it, so it needs the map: `map_poll_interval_seconds` must not be `0` in the app. Until a room was cleaned once, the card says "Not recorded yet".
+- **With an older app**, the map card shows the rooms as buttons instead of the floor plan.
+- The cards are in English only.
+
+All cards have these options:
+
+| Option | Description |
+|--------|-------------|
+| `device_id` | The vacuum. Without it, the card shows the first one |
+| `name` | A name to show instead of the device's. On the rooms card, it replaces the title "Rooms" |
+| `due_days` | Rooms card only: after how many days a room is due. The default is 5 |
+
+The theme variable `xiaomi-accent` changes the color of the buttons and the robot.
+
 ## Services
 
 Besides the usual `vacuum.*` services (actions), there are:
@@ -96,6 +122,8 @@ Besides the usual `vacuum.*` services (actions), there are:
 | `xiaomi.refresh_devices` | - | Fetch the list of vacuums again |
 
 `did` is the Xiaomi device ID, and `segments` are the numbers of the rooms. Both are attributes of the vacuum entity: `did`, and `rooms` with the `segment_id` and `name` of each room. You can see them in **Tools → States** (**Developer Tools** before Home Assistant 2026.8).
+
+The vacuum entity also has the attributes `current_room`, and `error` and `error_hint` while the vacuum has a problem. With app version 1.2.0, each room in `rooms` has the time it was `last_cleaned`.
 
 ## Events
 
@@ -163,7 +191,9 @@ actions:
   - action: notify.mobile_app_your_phone
     data:
       title: Vacuum needs help
-      message: The vacuum reports a problem.
+      message: >-
+        {{ state_attr('vacuum.your_vacuum', 'error') or 'The vacuum reports a problem.' }}
+        {{ state_attr('vacuum.your_vacuum', 'error_hint') or '' }}
 ```
 
 ## Troubleshooting
@@ -174,6 +204,7 @@ actions:
 | "The add-on did not accept the API token" | The API token must be the same as `api_token` in the app |
 | No entities | Does the region match the one in the Xiaomi Home app? |
 | No Target Room | The vacuum must have a saved map with rooms. Wait until it is docked |
+| "Configuration error" instead of a card | Reload the page. In the Home Assistant app for phones, close the app and open it again |
 | No map | The vacuum uploads its map during or after cleaning. Press **Refresh Map** afterwards |
 
 For more details, set `log_level` to `debug` in the app, and [open an issue](https://github.com/alex-savin/hassio-integration-xiaomi/issues) if that doesn't help.

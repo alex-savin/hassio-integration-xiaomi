@@ -3,4 +3,5 @@ pytest-homeassistant-custom-component
 websockets>=15.0.1,<17
 # Home Assistant installs these when it needs them; its constraints pin them
 PyTurboJPEG
+home-assistant-frontend
 habluetooth

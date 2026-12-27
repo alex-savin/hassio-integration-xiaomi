@@ -109,6 +109,7 @@ class XiaomiSensor(XiaomiEntity, SensorEntity):
         super().__init__(did, device)
         self.entity_description = description
         self._attr_unique_id = f"{did}-{description.key}"
+        self._attr_translation_key = description.key  # used by the cards
 
     @property
     def native_value(self) -> Any:

@@ -16,6 +16,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.typing import ConfigType
 import homeassistant.helpers.config_validation as cv
 
+from .cards import async_register_cards
 from .const import (
     CONF_API_TOKEN,
     CONF_DEVICE_ID,
@@ -188,6 +189,7 @@ async def _listen_ws(
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     # YAML not supported; use config flow.
+    await async_register_cards(hass)
     return True
 
 
