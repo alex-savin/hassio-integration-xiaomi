@@ -54,7 +54,7 @@ Go to **Settings → Devices & services → Add integration**, and search for **
 
 | Field | Description |
 |-------|-------------|
-| Websocket URL | `ws://a06ed963-xiaomi-ws:8080/ws` if the app was installed from the repository above and runs on the same Home Assistant. **Replace the suggested URL with it.** For another host, see the port configuration in the app documentation |
+| Websocket URL | Keep the default, `ws://a06ed963-xiaomi-ws:8080/ws`, if the app was installed from the repository above and runs on the same Home Assistant. For another host, see the port configuration in the app documentation |
 | Mi account, password | The email address, phone number or Mi ID of your account, and its password |
 | Region | The region that is set in the Xiaomi Home app: `cn`, `de`, `us`, `ru`, `sg`, `tw` or `i2` (India) |
 | Device ID | How Xiaomi identifies this installation. Keep the generated ID; a new ID has to be verified again |

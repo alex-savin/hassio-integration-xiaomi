@@ -6,7 +6,8 @@ DOMAIN = "xiaomi"
 
 # Connection
 CONF_WS_URL = "ws_url"
-DEFAULT_WS_URL = "ws://xiaomi-ws:8080/ws"
+# The hostname of the add-on if it is installed from github.com/alex-savin/hassio-apps
+DEFAULT_WS_URL = "ws://a06ed963-xiaomi-ws:8080/ws"
 RECONNECT_DELAY = 10
 # Failed status polls in a row until a vacuum counts as unavailable. Until then,
 # its entities keep their last state.

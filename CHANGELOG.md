@@ -6,6 +6,18 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-26
+
+### Fixed
+
+- The setup suggested a websocket URL that does not exist. It now suggests the
+  one of the add-on as installed from the `hassio-apps` repository. Existing
+  setups are not changed.
+
+### Changed
+
+- The README describes how to install the add-on, and has examples of automations.
+
 ## [1.4.0] - 2026-12-26
 
 ### Added
@@ -92,6 +104,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   entities (vacuum, live map camera, sensors, binary sensors, buttons, selects)
   driven by the companion Xiaomi Home Websocket add-on.
 
+[1.4.1]: https://github.com/alex-savin/hassio-integration-xiaomi/releases/tag/v1.4.1
 [1.4.0]: https://github.com/alex-savin/hassio-integration-xiaomi/releases/tag/v1.4.0
 [1.3.0]: https://github.com/alex-savin/hassio-integration-xiaomi/releases/tag/v1.3.0
 [1.2.0]: https://github.com/alex-savin/hassio-integration-xiaomi/releases/tag/v1.2.0
