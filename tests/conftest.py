@@ -40,6 +40,8 @@ class FakeAddon:
         self.posts: list[tuple[str, Any]] = []
         self.sockets: list[web.WebSocketResponse] = []
         self.url = ""
+        self.map: web.Response | dict[str, Any] = web.Response(status=503)
+        self.map_requests = 0
 
     async def handle(self, request: web.Request) -> web.StreamResponse:
         if (
@@ -66,6 +68,11 @@ class FakeAddon:
                     "requires_2fa": self.requires_2fa,
                 }
             )
+        if path == f"/device/{DID}/map.json":
+            self.map_requests += 1
+            if isinstance(self.map, dict):
+                return web.json_response(self.map)
+            return web.Response(status=self.map.status)
         body = await request.json() if request.can_read_body else None
         self.posts.append((request.path_qs, body))
         if path == "/auth/config":

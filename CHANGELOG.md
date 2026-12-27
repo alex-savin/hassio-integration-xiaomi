@@ -6,6 +6,17 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-26
+
+### Added
+
+- Three dashboard cards: a map to choose rooms on and to watch the vacuum clean,
+  a list of the rooms by when they were last cleaned, and a compact row. They are
+  in the list of cards after the update, with nothing else to install. The map
+  and the times need version 1.2.0 of the app.
+- The vacuum has the attributes `current_room`, and `error` and `error_hint` with
+  what is wrong and what to do about it.
+
 ## [1.4.1] - 2026-12-26
 
 ### Fixed

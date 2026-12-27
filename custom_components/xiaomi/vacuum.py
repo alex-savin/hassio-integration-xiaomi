@@ -22,6 +22,7 @@ from .const import (
     fan_speed_options,
 )
 from .entity import XiaomiEntity
+from .errors import describe_error
 
 _ACTIVITY = {
     "cleaning": VacuumActivity.CLEANING,
@@ -101,13 +102,25 @@ class XiaomiVacuum(XiaomiEntity, StateVacuumEntity):
     @property
     def extra_state_attributes(self) -> Dict[str, Any]:
         device = self._device or {}
+        error, error_hint = describe_error(device) or (None, None)
         return {
             "did": self._did,
             "model": device.get("model"),
             "online": device.get("online"),
             "raw_state": device.get("state"),
             "rooms": device.get("rooms"),
+            "current_room": self._current_room(device),
+            "error": error,
+            "error_hint": error_hint,
         }
+
+    @staticmethod
+    def _current_room(device: Dict[str, Any]) -> str | None:
+        segment = (device.get("map") or {}).get("room")
+        for room in device.get("rooms") or []:
+            if room.get("segment_id") == segment:
+                return room.get("name") or f"Room {segment}"
+        return None
 
     async def async_start(self) -> None:
         await self._command("start")
